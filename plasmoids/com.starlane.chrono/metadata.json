@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Starlane" }],
+        "Category": "Date and Time",
+        "Description": "Large HUD clock with date and stardate",
+        "Icon": "clock",
+        "Id": "com.starlane.chrono",
+        "License": "GPL-3.0+",
+        "Name": "Starlane Chrono",
+        "Version": "1.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

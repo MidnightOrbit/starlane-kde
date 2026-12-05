@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Id": "com.starlane.still.midnight",
+        "Name": "Starlane Midnight (still)",
+        "Authors": [
+            {
+                "Name": "Starlane"
+            }
+        ],
+        "License": "GPL-3.0+"
+    }
+}

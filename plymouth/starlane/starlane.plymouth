@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Starlane
+Description=Deep-space HUD boot animation
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/starlane
+ScriptFile=/usr/share/plymouth/themes/starlane/starlane.script

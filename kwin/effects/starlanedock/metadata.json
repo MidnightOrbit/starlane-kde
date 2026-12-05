@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "Starlane" }],
+        "Category": "Window Management",
+        "Description": "Minimized windows break into glowing scanlines and beam down into their dock icon",
+        "EnabledByDefault": false,
+        "Id": "starlanedock",
+        "License": "GPL",
+        "Name": "Starlane Dock Beam"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "minimize",
+    "X-Plasma-API": "javascript"
+}

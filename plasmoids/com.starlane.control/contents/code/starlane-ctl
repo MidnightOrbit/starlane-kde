@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Starlane control helper — used by the Starlane Control widget (and handy from a terminal).
+#   starlane-ctl get                       print current state as JSON
+#   starlane-ctl scheme <Id>               apply a Starlane colour scheme (e.g. StarlaneSolar)
+#   starlane-ctl wall <Key> <Value>        set a wallpaper option on every screen + lock screen
+#   starlane-ctl preset cinematic|balanced|eco
+#   starlane-ctl warp on|off               Starlane animations (Warp, Dock Beam, Holo)
+#   starlane-ctl login-sync                copy the current palette to the login screen (asks for password)
+set -uo pipefail
+QDBUS=$(command -v qdbus6 || command -v qdbus-qt6 || command -v qdbus)
+KONSOLE_PROFILE="${XDG_DATA_HOME:-$HOME/.local/share}/konsole/Starlane.profile"
+
+js_all() {  # $1 = JS body run for each desktop `d` with the wallpaper group selected
+    "$QDBUS" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+        "for (const d of desktops()) { d.currentConfigGroup = ['Wallpaper','com.starlane.space','General']; $1 }" >/dev/null
+}
+
+set_wall() {
+    local key=$1 val=$2 jsval
+    if [[ $val =~ ^(true|false|-?[0-9]+)$ ]]; then jsval=$val; else jsval="'$val'"; fi
+    js_all "d.writeConfig('$key', $jsval);"
+    case $key in PanoramaOffset|PanoramaSpan) ;; *)
+        kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group com.starlane.space --group General --key "$key" "$val" ;;
+    esac
+}
+
+case "${1:-}" in
+get)
+    scheme=$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)
+    warp=$(kreadconfig6 --file kwinrc --group Plugins --key starlanewarpEnabled --default false)
+    wall=$("$QDBUS" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
+        const d = desktops()[0]; d.currentConfigGroup = ['Wallpaper','com.starlane.space','General'];
+        const k = ['Speed','NebulaIntensity','StarDensity','ShowPlanet','ShowStarlane','HyperJumps','PauseWhenCovered','Fps'];
+        const o = {}; for (const x of k) o[x] = d.readConfig(x);
+        print(JSON.stringify(o));")
+    printf '{"scheme":"%s","warp":%s,"wall":%s}\n' "$scheme" "$warp" "${wall:-{\}}"
+    ;;
+scheme)
+    plasma-apply-colorscheme "$2" >/dev/null
+    # keep System Settings > Global Theme showing the matching Starlane entry
+    lnf=com.starlane.desktop
+    [[ $2 == Starlane ]] || lnf="com.starlane.$(tr '[:upper:]' '[:lower:]' <<<"${2#Starlane}").desktop"
+    kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage "$lnf"
+    # recolour the Starlane window animations
+    accent=$(kreadconfig6 --file "${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/$2.colors" --group Colors:Window --key DecorationFocus)
+    accent=$(awk -F, '{printf "#%02x%02x%02x", $1, $2, $3}' <<<"${accent:-164,124,255}")
+    for fx in starlanewarp starlanedock starlaneholo; do
+        kwriteconfig6 --file kwinrc --group "Effect-$fx" --key Accent "$accent"
+        "$QDBUS" org.kde.KWin /Effects reconfigureEffect "$fx" >/dev/null 2>&1
+    done
+    [[ -f $KONSOLE_PROFILE ]] && kwriteconfig6 --file "$KONSOLE_PROFILE" --group Appearance --key ColorScheme "$2"
+    echo ok ;;
+wall)
+    set_wall "$2" "$3"; echo ok ;;
+preset)
+    case "$2" in
+        cinematic) set_wall Fps 60; set_wall HyperJumps true;  set_wall PauseWhenCovered true; set_wall StarDensity 115 ;;
+        balanced)  set_wall Fps 30; set_wall HyperJumps true;  set_wall PauseWhenCovered true; set_wall StarDensity 100 ;;
+        eco)       set_wall Fps 15; set_wall HyperJumps false; set_wall PauseWhenCovered true; set_wall StarDensity 90 ;;
+        *) echo "unknown preset"; exit 1 ;;
+    esac
+    echo ok ;;
+warp)
+    on=$([[ $2 == on ]] && echo true || echo false); off=$([[ $2 == on ]] && echo false || echo true)
+    # all Starlane animations together, swapping back to the stock KDE ones when off
+    kwriteconfig6 --file kwinrc --group Plugins --key starlanewarpEnabled "$on"
+    kwriteconfig6 --file kwinrc --group Plugins --key starlanedockEnabled "$on"
+    kwriteconfig6 --file kwinrc --group Plugins --key starlaneholoEnabled "$on"
+    kwriteconfig6 --file kwinrc --group Plugins --key scaleEnabled "$off"
+    kwriteconfig6 --file kwinrc --group Plugins --key magiclampEnabled "$off"
+    kwriteconfig6 --file kwinrc --group Plugins --key fadingpopupsEnabled "$off"
+    "$QDBUS" org.kde.KWin /KWin reconfigure >/dev/null 2>&1
+    echo ok ;;
+login-sync)
+    if [[ ! -d /usr/share/sddm/themes/starlane ]]; then echo "login screen not installed"; exit 1; fi
+    pkexec bash "$(dirname "$(readlink -f "$0")")/system-install.sh" --sync-colors && echo ok ;;
+*) sed -n '2,9p' "$0"; exit 1 ;;
+esac

@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "Starlane" }],
+        "Category": "Appearance",
+        "Description": "Menus and tooltips project open like a hologram, with a glowing leading edge",
+        "EnabledByDefault": false,
+        "Id": "starlaneholo",
+        "License": "GPL",
+        "Name": "Starlane Holo"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript"
+}

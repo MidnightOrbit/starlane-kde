@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Starlane"
+            }
+        ],
+        "Category": "",
+        "Description": "Deep-space HUD theme \u2014 Starlane Crimson palette. Animated space wallpaper, HUD panels and telemetry widgets.",
+        "Id": "com.starlane.crimson.desktop",
+        "License": "GPL-3.0+",
+        "Name": "Starlane Crimson",
+        "Version": "1.1"
+    },
+    "X-Plasma-APIVersion": "2"
+}

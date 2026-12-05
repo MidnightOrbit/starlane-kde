@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9fbff"/>
+      <stop offset="1" stop-color="#5fd3df"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5fd3df" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5fd3df" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="engine" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe2b0"/>
+      <stop offset="0.4" stop-color="#f0a64a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f0a64a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="url(#glow)"/>
+  <!-- jump-gate ring, four segments -->
+  <g fill="none" stroke="#5fd3df" stroke-width="7" stroke-linecap="butt">
+    <path d="M 128 22 A 106 106 0 0 1 220 75"/>
+    <path d="M 234 128 A 106 106 0 0 1 181 220"/>
+    <path d="M 128 234 A 106 106 0 0 1 36 181"/>
+    <path d="M 22 128 A 106 106 0 0 1 75 36"/>
+  </g>
+  <circle cx="128" cy="128" r="92" fill="none" stroke="#5fd3df" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- gate nodes -->
+  <g fill="#f0a64a">
+    <rect x="124" y="14" width="8" height="8" transform="rotate(45 128 18)"/>
+    <rect x="230" y="124" width="8" height="8" transform="rotate(45 234 128)"/>
+    <rect x="124" y="230" width="8" height="8" transform="rotate(45 128 234)"/>
+    <rect x="18" y="124" width="8" height="8" transform="rotate(45 22 128)"/>
+  </g>
+  <!-- ship chevron -->
+  <ellipse cx="128" cy="176" rx="30" ry="16" fill="url(#engine)"/>
+  <path d="M128 58 L176 168 L128 146 L80 168 Z" fill="url(#hull)"/>
+  <path d="M128 58 L128 146 L80 168 Z" fill="#0a1120" fill-opacity="0.22"/>
+</svg>

@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Starlane
+Description=Animated deep-space HUD login
+Author=Starlane
+Type=sddm-theme
+Version=1.1
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-API=2.0
+QtVersion=6

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="">
+    <!-- palette accent, written by starlane-ctl / apply.sh -->
+    <entry name="Accent" type="String"><default>#a47cff</default></entry>
+    <!-- 1 if the offscreen window texture arrives bottom-up on this driver -->
+    <entry name="Flip" type="Int"><default>0</default></entry>
+    <!-- multiply durations, for testing -->
+    <entry name="SlowMotion" type="Double"><default>1</default></entry>
+  </group>
+</kcfg>

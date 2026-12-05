@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 256 256">
+  <style type="text/css" id="current-color-scheme">
+    .ColorScheme-Highlight { color:#2a8a9c; }
+    .ColorScheme-HighlightedText { color:#f0fafc; }
+    .ColorScheme-NeutralText { color:#f0a64a; }
+  </style>
+  <circle class="ColorScheme-Highlight" style="fill:currentColor" fill-opacity="0.18" cx="128" cy="128" r="120"/>
+  <g class="ColorScheme-Highlight" style="fill:none;stroke:currentColor" stroke-width="16">
+    <path d="M 128 22 A 106 106 0 0 1 220 75"/>
+    <path d="M 234 128 A 106 106 0 0 1 181 220"/>
+    <path d="M 128 234 A 106 106 0 0 1 36 181"/>
+    <path d="M 22 128 A 106 106 0 0 1 75 36"/>
+  </g>
+  <g class="ColorScheme-NeutralText" style="fill:currentColor">
+    <rect x="121" y="11" width="14" height="14" transform="rotate(45 128 18)"/>
+    <rect x="227" y="121" width="14" height="14" transform="rotate(45 234 128)"/>
+    <rect x="121" y="227" width="14" height="14" transform="rotate(45 128 234)"/>
+    <rect x="15" y="121" width="14" height="14" transform="rotate(45 22 128)"/>
+    <ellipse cx="128" cy="178" rx="24" ry="11" fill-opacity="0.85"/>
+  </g>
+  <path class="ColorScheme-HighlightedText" style="fill:currentColor" d="M128 52 L182 170 L128 146 L74 170 Z"/>
+  <path d="M128 52 L128 146 L74 170 Z" fill="#000" fill-opacity="0.25"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Id": "com.starlane.still.emerald",
+        "Name": "Starlane Emerald (still)",
+        "Authors": [
+            {
+                "Name": "Starlane"
+            }
+        ],
+        "License": "GPL-3.0+"
+    }
+}

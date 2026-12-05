@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Id": "com.starlane.still.glacier",
+        "Name": "Starlane Glacier (still)",
+        "Authors": [
+            {
+                "Name": "Starlane"
+            }
+        ],
+        "License": "GPL-3.0+"
+    }
+}

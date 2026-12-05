@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [{ "Name": "Starlane" }],
+        "Description": "Animated deep-space scene: drifting nebula, parallax stars, gas giant, starlane traffic and hyperspace arrivals",
+        "Id": "com.starlane.space",
+        "License": "GPL-3.0+",
+        "Name": "Starlane Space",
+        "Version": "1.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

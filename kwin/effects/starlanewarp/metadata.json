@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "Starlane" }],
+        "Category": "Window Open/Close Animation",
+        "Description": "Windows materialise with a soft energy flash and drift out like a jump-drive departure",
+        "EnabledByDefault": false,
+        "Id": "starlanewarp",
+        "License": "GPL",
+        "Name": "Starlane Warp"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+    "X-Plasma-API": "javascript"
+}

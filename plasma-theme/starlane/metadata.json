@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Starlane" }],
+        "Description": "HUD glass with chamfered corners and teal holo accents",
+        "Id": "starlane",
+        "License": "GPL-3.0+",
+        "Name": "Starlane",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

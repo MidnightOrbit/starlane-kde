@@ -1,0 +1,4 @@
+dist/
+__pycache__/
+*.pyc
+art/backdrop-1080p.png

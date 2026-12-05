@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Starlane" }],
+        "Category": "Appearance",
+        "Description": "Starlane control panel: colour schemes, performance presets and scene options",
+        "Icon": "starlane",
+        "Id": "com.starlane.control",
+        "License": "GPL-3.0+",
+        "Name": "Starlane Control",
+        "Version": "1.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

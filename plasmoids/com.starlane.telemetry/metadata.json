@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Starlane" }],
+        "Category": "System Information",
+        "Description": "HUD-style system telemetry: CPU/GPU load and temperatures, memory, storage, fans and network",
+        "Icon": "utilities-system-monitor",
+        "Id": "com.starlane.telemetry",
+        "License": "GPL-3.0+",
+        "Name": "Starlane Telemetry",
+        "Version": "1.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
